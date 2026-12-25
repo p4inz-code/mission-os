@@ -1,6 +1,6 @@
 //! D-Bus service interface for mission-securityd.
 //!
-//! Defines the service's D-Bus interfaces using zbus 5.x for real
+//! Defines the service's D-Bus interfaces using zbus 6.x for real
 //! system D-Bus integration.
 //!
 //! ## D-Bus Interface
@@ -328,7 +328,7 @@ pub async fn emit_security_event(conn: &connection::Connection, event: &AuditEve
     let seq = signals::next_sequence();
     let ts = signals::current_timestamp();
 
-    let path = zbus::zvariant::ObjectPath::try_from(OBJECT_PATH).expect("valid object path");
+    let path = zbus::ObjectPath::try_from(OBJECT_PATH).expect("valid object path");
 
     let body = (
         seq,
@@ -355,7 +355,7 @@ pub async fn emit_health_changed(conn: &connection::Connection, healthy: bool, s
     let seq = signals::next_sequence();
     let ts = signals::current_timestamp();
 
-    let path = zbus::zvariant::ObjectPath::try_from(OBJECT_PATH).expect("valid object path");
+    let path = zbus::ObjectPath::try_from(OBJECT_PATH).expect("valid object path");
 
     let body = (seq, ts, healthy, status.to_string());
 
@@ -456,7 +456,7 @@ mod tests {
 
     #[test]
     fn object_path_is_valid() {
-        let path = zbus::zvariant::ObjectPath::try_from(OBJECT_PATH);
+        let path = zbus::ObjectPath::try_from(OBJECT_PATH);
         assert!(path.is_ok());
     }
 }

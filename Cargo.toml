@@ -48,7 +48,7 @@ libc = "0.2"
 # D-Bus integration (M2-B)
 # zbus is pre-approved in DEPENDENCY_POLICY.md §8.4 (zbus, D-Bus Rust implementation)
 # Used by mission-securityd for system D-Bus integration
-zbus = { version = "5", features = ["tokio"] }
+zbus = { version = "6", features = ["tokio"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
 futures-util = "0.3"
 
