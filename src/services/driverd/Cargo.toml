@@ -28,7 +28,7 @@ futures-util.workspace = true
 libc.workspace = true
 
 # zvariant is re-exported from zbus; needed for PolKit integration
-zvariant = { version = "4", features = [] }
+zvariant = { version = "5", features = [] }
 
 # HTTPS driver package acquisition (M2-E)
 ureq.workspace = true

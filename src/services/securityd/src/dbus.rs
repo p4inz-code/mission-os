@@ -1,6 +1,6 @@
 //! D-Bus service interface for mission-securityd.
 //!
-//! Defines the service's D-Bus interfaces using zbus 4.x for real
+//! Defines the service's D-Bus interfaces using zbus 5.x for real
 //! system D-Bus integration.
 //!
 //! ## D-Bus Interface
