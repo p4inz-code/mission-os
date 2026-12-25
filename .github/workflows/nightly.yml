@@ -201,7 +201,7 @@ jobs:
       - name: Install D-Bus and PolKit
         run: |
           sudo apt-get update
-          sudo apt-get install -y dbus dbus-x11 policykit-1
+          sudo apt-get install -y dbus dbus-x11 polkitd pkexec
       - name: Build all binaries
         run: cargo build --release
       - name: Verify binaries are ELF
@@ -250,6 +250,8 @@ jobs:
           sudo apt-get install -y \
             live-build \
             debootstrap \
+            debhelper \
+            dpkg-dev \
             xorriso \
             mtools \
             dosfstools \

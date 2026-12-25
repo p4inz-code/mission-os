@@ -29,6 +29,7 @@ CMakeFiles/
 CTestTestfile.cmake
 cmake_install.cmake
 *.cmake
+!src/**/cmake/*.cmake
 !CMakeLists.txt
 !*.cmake.in
 

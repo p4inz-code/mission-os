@@ -69,8 +69,10 @@ for pkg in "${PACKAGES[@]}"; do
         # rustup (not a dpkg package), so cargo/rustc would otherwise be
         # reported as missing. All other build deps (debhelper, libssl-dev,
         # pkg-config) are verified by the tool check above.
-        if ! dpkg-buildpackage -b -us -uc -d >/dev/null 2>&1; then
-            echo "ERROR: build failed for ${pkg} (see ${SANDBOX}/packages/${pkg}/debian)" >&2
+        log="${SANDBOX}/${pkg}.log"
+        if ! dpkg-buildpackage -b -us -uc -d >"${log}" 2>&1; then
+            echo "ERROR: build failed for ${pkg}. Last lines of the log:" >&2
+            tail -n 60 "${log}" >&2
             exit 1
         fi
     )

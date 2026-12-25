@@ -37,7 +37,7 @@ toml = "0.8"
 sha2 = "0.10"
 blake3 = "1"
 # ed25519-dalek: well-known, audited Ed25519 implementation (MIT/Apache-2.0)
-ed25519-dalek = { version = "2", features = ["digest"] }
+ed25519-dalek = { version = "3", features = ["digest"] }
 # getrandom: minimal OS CSPRNG wrapper, widely audited (MIT/Apache-2.0)
 getrandom = "0.3"
 # zeroize: secure memory zeroing, used by ed25519-dalek (MIT/Apache-2.0)
@@ -48,7 +48,7 @@ libc = "0.2"
 # D-Bus integration (M2-B)
 # zbus is pre-approved in DEPENDENCY_POLICY.md §8.4 (zbus, D-Bus Rust implementation)
 # Used by mission-securityd for system D-Bus integration
-zbus = { version = "4", features = ["tokio"] }
+zbus = { version = "6", features = ["tokio"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
 futures-util = "0.3"
 
