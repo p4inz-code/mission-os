@@ -232,6 +232,15 @@ fn xdg_home(env_var: &str, default_subpath: &str) -> PathBuf {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::{Mutex, MutexGuard, PoisonError};
+
+    /// Environment variables belong to the whole process and tests run in parallel.
+    /// Every test that changes one, or expects its default, holds this lock.
+    static ENV_LOCK: Mutex<()> = Mutex::new(());
+
+    fn env_lock() -> MutexGuard<'static, ()> {
+        ENV_LOCK.lock().unwrap_or_else(PoisonError::into_inner)
+    }
 
     // -------------------------------------------------------------------
     // Path construction
@@ -239,6 +248,7 @@ mod tests {
 
     #[test]
     fn mission_dir_construction() {
+        let _env = env_lock();
         let p = mission_dir("packages").unwrap();
         assert!(p.to_string_lossy().contains("mission"));
         assert!(p.to_string_lossy().contains("packages"));
@@ -264,6 +274,7 @@ mod tests {
 
     #[test]
     fn config_dir_path() {
+        let _env = env_lock();
         let p = config_dir();
         assert!(p.to_string_lossy().contains("etc"));
     }
@@ -349,6 +360,7 @@ mod tests {
 
     #[test]
     fn env_override_works() {
+        let _env = env_lock();
         // Temporarily set MISSION_ROOT
         std::env::set_var("MISSION_ROOT", "/custom/root");
         let p = mission_dir("test").unwrap();
@@ -358,6 +370,7 @@ mod tests {
 
     #[test]
     fn env_config_override() {
+        let _env = env_lock();
         std::env::set_var("MISSION_CONFIG_DIR", "/custom/config");
         let p = config_dir();
         assert_eq!(p, PathBuf::from("/custom/config"));
