@@ -211,10 +211,10 @@ impl PolKitAuthorizer {
     ) -> Result<bool, String> {
         let action_id = action.action_id();
 
-        // Build the subject details dict as HashMap<String, zvariant::Value>
+        // Build the subject details dict as HashMap<String, zbus::Variant>
         // This represents a{sv} (dict of string to variant)
-        let mut subject_details: HashMap<String, zvariant::Value> = HashMap::new();
-        subject_details.insert("name".to_string(), zvariant::Value::new(caller.to_string()));
+        let mut subject_details: HashMap<String, zbus::Variant> = HashMap::new();
+        subject_details.insert("name".to_string(), zbus::Variant::new(caller.to_string()));
 
         // The subject is a tuple: (kind: String, details: HashMap<String, Value>)
         // This serializes as (sa{sv}) per the PolKit API
@@ -250,7 +250,7 @@ impl PolKitAuthorizer {
                 // Response: (authorized: bool, is_challenge: bool, details: a{sv})
                 match msg
                     .body()
-                    .deserialize::<(bool, bool, HashMap<String, zvariant::Value>)>()
+                    .deserialize::<(bool, bool, HashMap<String, zbus::Variant>)>()
                 {
                     Ok((authorized, _, _)) => Ok(authorized),
                     Err(e) => Err(format!("PolKit response parse error: {e}")),
